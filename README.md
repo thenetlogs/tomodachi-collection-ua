@@ -8,7 +8,7 @@
 ## Як грати
 
 1. Потрібен **власний** дамп японського ROM **v1.1 (Rev 1)**, MD5 `7AB6ACD97168F6D70E953A9C8057337C`. ROM у репозиторії немає і не буде.
-2. Завантаж свіжий `.xdelta` з [Releases](../../releases).
+2. Завантаж свіжий `.xdelta` з теки [`patches/`](patches) (зараз `tc_uk_v2.3.xdelta`).
 3. Наклади патч через [xdelta UI](https://www.romhacking.net/utilities/598/), DeltaPatcher або `xdelta3 -d -s original.nds tc_uk.xdelta tc_uk.nds`.
 4. На DSi/3DS запускай через TWiLightMenu++ з nds-bootstrap 2.16 або новішим. На емуляторі (melonDS) працює одразу.
 
@@ -20,6 +20,7 @@
 | `tools/` | Збірка: `build.py` (тексти + шрифт), `kbd.py` (клавіатура), `gfx/` (графіка), `tts/` (озвучка і хук для кириличних імен), `make_all.sh` (весь конвеєр) |
 | `font/` | Намальовані гліфи кирилиці для шрифтів 8/10/12 px |
 | `tts_research/` | Дослідження синтезатора мови: як українська передається катаканою |
+| `patches/` | Готові патчі `.xdelta` для накладання на ROM |
 | `CHECKLIST_DSi.md` | Що перевірити на реальній консолі |
 
 ## Збірка
