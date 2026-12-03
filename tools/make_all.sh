@@ -25,8 +25,8 @@ SPEC=spec_ban python3 apply.py "$TMP/s5.nds" "$OUT" > "$TMP/ban.log"
 # 4. озвучка синтезатором (готові рядки в translation/speech.json)
 python3 "$ROOT/tools/tts/speech_patch.py" "$OUT" "$ROOT/translation/speech.json" "$OUT"
 python3 "$ROOT/tools/tts/hook/apply_hook.py" "$OUT" "$OUT"
-# доповнити до розміру оригіналу (64 МБ) байтами 0xFF, як у картриджі
-python3 -c "import os,sys; p=sys.argv[1]; n=os.path.getsize(sys.argv[2]); f=open(p,'ab'); f.write(b'\\xff'*max(0,n-os.path.getsize(p)))" "$OUT" "$TC_JP"
+# розкласти файли як в оригіналі (незмінені на своїх зміщеннях, 64 МБ), щоб позиційний diff був малим
+python3 "$ROOT/tools/relayout.py" "$TC_JP" "$OUT" "$TMP/r.nds" && mv "$TMP/r.nds" "$OUT"
 # 5. патч
 mkdir -p "$ROOT/patches"
 xdelta3 -e -9 -f -s "$TC_JP" "$OUT" "$ROOT/patches/tc_uk_v$V.xdelta"
