@@ -26,39 +26,44 @@ def main(op, bp, outp):
     O = open(op, 'rb').read(); B = open(bp, 'rb').read()
     lo, lb = layout(O), layout(B)
     assert set(lo) == set(lb)
+    assert crc16(O[:0x15E]) == struct.unpack_from('<H', O, 0x15E)[0], 'CRC заголовка оригіналу'
     out = bytearray(O)
     used = struct.unpack_from('<I', O, 0x80)[0]
-    cur = (used + 0x1FF) & ~0x1FF
-    new = {}
-    a9 = B[lb['arm9'][0]:lb['arm9'][0] + lb['arm9'][1]]
-    A0 = lo['arm9'][0]; A1 = A0 + len(a9)
-    out[A0:A1] = a9; new['arm9'] = (A0, len(a9))
-    def hit(o, s): return s and o < A1 and o + s > A0 and (o, s) != lo['arm9']
-    moved = 0
+    al = lambda x: (x + 0x1FF) & ~0x1FF
+    starts = sorted(o for o, s in lo.values() if s)
+    new = {}; inplace = moved = 0; cur = al(used)
+    def room(k):
+        """місце під елемент: до кінця його 0x200-вирівнювання, якщо там лише 0xFF; для ARM9 — до наступного елемента"""
+        o, s = lo[k]
+        if k == 'arm9':
+            nxt = min(x for x in starts if x > o); return nxt - o
+        e = o + s; pe = al(e)
+        return pe - o if all(x == 0xFF for x in O[e:pe]) else s
     for k in sorted(lo, key=lambda k: lo[k][0]):
-        if k in ('arm9', 'fat'): continue
+        if k == 'fat': continue
         oo, os_ = lo[k]; data = B[lb[k][0]:lb[k][0] + lb[k][1]]
-        if len(data) == 0: new[k] = (oo, 0); continue
-        if not hit(oo, os_) and len(data) <= os_:
-            out[oo:oo + os_] = data + b'\xff' * (os_ - len(data)); new[k] = (oo, len(data))
+        if data == O[oo:oo + os_]: new[k] = (oo, os_); continue
+        if len(data) <= room(k):
+            out[oo:oo + len(data)] = data; new[k] = (oo, len(data)); inplace += 1   # залишок слота не чіпаємо
         else:
-            out[cur:cur + len(data)] = data; new[k] = (cur, len(data)); cur = (cur + len(data) + 0x1FF) & ~0x1FF; moved += 1
-    # FAT (той самий розмір)
-    fo, fs = lo['fat']; assert not hit(fo, fs)
-    fat = b''.join(struct.pack('<II', new[i][0], new[i][0] + new[i][1]) for i in range(fs // 8))
-    out[fo:fo + fs] = fat; new['fat'] = (fo, fs)
-    end = max(o + s for o, s in new.values())
+            out[cur:cur + len(data)] = data; new[k] = (cur, len(data)); cur = al(cur + len(data)); moved += 1
+    fo, fs = lo['fat']
+    out[fo:fo + fs] = b''.join(struct.pack('<II', new[i][0], new[i][0] + new[i][1]) for i in range(fs // 8))
+    new['fat'] = (fo, fs)
+    end = max(max(o + s for o, s in new.values()), used)
     assert end <= len(O), hex(end)
-    # заголовок: беремо зі зібраного ROM і ставимо нові зміщення
-    h = bytearray(B[:0x200])
+    # заголовок: оригінальний, міняємо лише те, що змінилося у зібраному ROM, і зміщення
+    h = bytearray(O[:0x200])
+    h[0x20:0x60] = B[0x20:0x60]          # ARM9/ARM7/FNT/FAT/OVT (розміри, адреси)
     P = lambda o, v: struct.pack_into('<I', h, o, v)
-    P(0x20, new['arm9'][0]); P(0x30, new['arm7'][0]); P(0x40, new['fnt'][0]); P(0x48, fo)
+    a9s = struct.unpack_from('<I', B, 0x2C)[0]
+    P(0x20, new['arm9'][0]); P(0x2C, a9s); P(0x30, new['arm7'][0]); P(0x40, new['fnt'][0]); P(0x48, fo)
     P(0x50, new['ovt9'][0] if new['ovt9'][1] else 0); P(0x58, new['ovt7'][0] if new['ovt7'][1] else 0)
     if 'banner' in new: P(0x68, new['banner'][0])
     P(0x80, end)
-    h[0x14] = O[0x14]
     out[:0x200] = h
     struct.pack_into('<H', out, 0x15E, crc16(out[:0x15E]))
     open(outp, 'wb').write(out)
-    print(f'перенесено в кінець: {moved}, кінець даних {hex(end)}')
+    print(f'на місці: {inplace}, у хвіст: {moved}, ARM9 @ {hex(new["arm9"][0])}, кінець даних {hex(end)}')
+
 if __name__ == '__main__': main(*sys.argv[1:4])
