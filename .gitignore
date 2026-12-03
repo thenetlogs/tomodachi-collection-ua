@@ -1,0 +1,8 @@
+*.nds
+*.sav
+*.st
+*.dsv
+__pycache__/
+*.pyc
+*.zip
+work/
