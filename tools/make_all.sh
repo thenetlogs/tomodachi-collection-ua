@@ -3,7 +3,7 @@
 # usage: tools/make_all.sh VER
 #   потрібні: work/jp.nds — чистий JP ROM v1.1 (MD5 7AB6ACD97168F6D70E953A9C8057337C)
 #             work/en.nds — той самий ROM з англ. патчем CarlosA49 (Tomodachi_Collection_EN_v1.0.xdelta)
-#   результат: work/uk_vVER.nds і patches/tc_uk_vVER.xdelta
+#   результат: work/uk_vVER.nds, patches/tc_uk_vVER.xdelta і patches/tc_uk_vVER.bps
 set -e
 V=${1:?вкажи версію, напр. 2.3}
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
@@ -28,4 +28,5 @@ python3 "$ROOT/tools/tts/hook/apply_hook.py" "$OUT" "$OUT"
 # 5. патч
 mkdir -p "$ROOT/patches"
 xdelta3 -e -9 -f -s "$TC_JP" "$OUT" "$ROOT/patches/tc_uk_v$V.xdelta"
-echo "Готово: $OUT, patches/tc_uk_v$V.xdelta; не влізло підписів: $(grep -c LOST "$TMP/apply.log" || true)"
+python3 "$ROOT/tools/bps.py" make "$TC_JP" "$OUT" "$ROOT/patches/tc_uk_v$V.bps"
+echo "Готово: $OUT, patches/tc_uk_v$V.{xdelta,bps}; не влізло підписів: $(grep -c LOST "$TMP/apply.log" || true)"

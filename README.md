@@ -34,17 +34,22 @@
 
 ### 2. Завантаж патч
 
-Відкрий теку [`patches/`](patches) і завантаж найновіший файл `tc_uk_v….xdelta` (кнопка Download raw file).
+Відкрий теку [`patches/`](patches) і завантаж найновіший патч (кнопка Download raw file). Є два формати з однаковим результатом:
+
+- **`tc_uk_v….bps`** — найпоширеніший формат, його розуміють Rom Patcher JS, Floating IPS (Flips), більшість онлайн-патчерів і сайтів. Бери його, якщо не знаєш, що обрати.
+- **`tc_uk_v….xdelta`** — для xdelta UI, Delta Patcher і `xdelta3`.
+
+Обидва накладаються лише на чистий японський ROM (див. крок 1). У BPS вбудована перевірка: якщо ROM не той, патчер про це скаже.
 
 ### 3. Наклади патч
 
 Найпростіше, без встановлення програм: онлайн-патчер **[Rom Patcher JS](https://www.marcrobledo.com/RomPatcher.js/)**.
 
 1. У полі ROM file вибери японський `.nds`.
-2. У полі Patch file вибери завантажений `.xdelta`.
+2. У полі Patch file вибери завантажений `.bps` (або `.xdelta`).
 3. Натисни Apply patch і збережи отриманий файл.
 
-Інші варіанти: [Delta Patcher](https://github.com/marco-calautti/DeltaPatcher/releases) (Windows, macOS, Linux) або в терміналі:
+Інші варіанти: для `.bps` — [Floating IPS](https://github.com/Alcaro/Flips/releases) (Windows, Linux); для `.xdelta` — [Delta Patcher](https://github.com/marco-calautti/DeltaPatcher/releases) (Windows, macOS, Linux) або в терміналі:
 
 ```sh
 xdelta3 -d -s "Tomodachi Collection (Japan) (Rev 1).nds" tc_uk_v2.3.xdelta "Tomodachi Collection UA.nds"
@@ -108,7 +113,7 @@ tools/make_all.sh 2.4        # → work/uk_v2.4.nds і patches/tc_uk_v2.4.xdelta
 | 3 | `tools/gfx/apply.py`, `mapsigns.py`, `bgjobs.py` | Малює українські написи на спрайтах, вивісках мапи й фонах (`spec.py`, `spec_bg.py`) |
 | 4 | `SPEC=spec_ban tools/gfx/apply.py` | Вигуки в міні-іграх шрифтом Inter (`fonts/`) |
 | 5 | `tools/tts/speech_patch.py`, `tools/tts/hook/apply_hook.py` | Рядки для синтезатора (`translation/speech.json`) і ARM-хук, що читає кириличні імена |
-| 6 | `xdelta3` | Робить патч відносно чистого JP ROM |
+| 6 | `xdelta3`, `tools/bps.py` | Робить патчі `.xdelta` і `.bps` відносно чистого JP ROM |
 
 ### Структура репозиторію
 
