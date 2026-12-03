@@ -27,6 +27,8 @@ python3 "$ROOT/tools/tts/speech_patch.py" "$OUT" "$ROOT/translation/speech.json"
 python3 "$ROOT/tools/tts/hook/apply_hook.py" "$OUT" "$OUT"
 # розкласти файли як в оригіналі (незмінені на своїх зміщеннях, 64 МБ), щоб позиційний diff був малим
 python3 "$ROOT/tools/relayout.py" "$TC_JP" "$OUT" "$TMP/r.nds" && mv "$TMP/r.nds" "$OUT"
+# перевірка: розмір як в оригіналі і побайтовий diff < 8 МБ (інакше наївні патчери дають роздутий патч)
+python3 -c "import sys; a=open(sys.argv[1],\"rb\").read(); b=open(sys.argv[2],\"rb\").read(); n=sum(x!=y for x,y in zip(a,b))+abs(len(a)-len(b)); print(f\"позиційний diff з оригіналом: {n/1e6:.2f} МБ\"); sys.exit(len(a)!=len(b) or n>8_000_000)" "$TC_JP" "$OUT" || { echo "ПОМИЛКА: ROM не в розкладці оригіналу"; exit 1; }
 # 5. патч
 mkdir -p "$ROOT/patches"
 xdelta3 -e -9 -f -s "$TC_JP" "$OUT" "$ROOT/patches/tc_uk_v$V.xdelta"
