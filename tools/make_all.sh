@@ -1,21 +1,31 @@
 #!/bin/bash
-# usage: make_all.sh VER   (e.g. 0.9) -> work/uk_vVER.nds + patches/tc_uk_vVER.xdelta
+# Повна збірка українського ROM із чистого японського.
+# usage: tools/make_all.sh VER
+#   потрібні: work/jp.nds — чистий JP ROM v1.1 (MD5 7AB6ACD97168F6D70E953A9C8057337C)
+#             work/en.nds — той самий ROM з англ. патчем CarlosA49 (Tomodachi_Collection_EN_v1.0.xdelta)
+#   результат: work/uk_vVER.nds і patches/tc_uk_vVER.xdelta
 set -e
-V=$1; T=/home/user/tc
-cd $T/work
-python3 ../tools/build.py en.nds ../tr/all.json /tmp/claude-0/s1.nds ../font
-python3 ../tools/kbd.py /tmp/claude-0/s1.nds /tmp/claude-0/s2.nds
-cd $T/gfx
-python3 apply.py /tmp/claude-0/s2.nds /tmp/claude-0/s3.nds > /tmp/claude-0/apply.log
-python3 mapsigns.py /tmp/claude-0/s3.nds /tmp/claude-0/s4.nds > /tmp/claude-0/map.log
-python3 bgjobs.py /tmp/claude-0/s4.nds /tmp/claude-0/s5.nds > /tmp/claude-0/bg.log
-SPEC=spec_ban python3 apply.py /tmp/claude-0/s5.nds $T/work/uk_v$V.nds > /tmp/claude-0/ban.log
-cd $T/work
-# Ukrainian speech lines for the synthesizer (katakana), generated from all.json
-# needs: pip install marisa-trie num2words; pip install --no-deps ukrainian-word-stress  (fallback: translation/speech.json)
-python3 /mnt/project-files/tomodachi/tools/tts/gen_speech.py /mnt/project-files/tomodachi/dump_en_jp.json ../tr/all.json /tmp/claude-0/speech.json || cp /mnt/project-files/tomodachi/translation/speech.json /tmp/claude-0/speech.json
-python3 /mnt/project-files/tomodachi/tools/tts/speech_patch.py uk_v$V.nds /tmp/claude-0/speech.json uk_v$V.nds
-python3 /mnt/project-files/tomodachi/tools/tts/hook/apply_hook.py uk_v$V.nds uk_v$V.nds   # Cyrillic names/songs -> katakana reading
-xdelta3 -e -9 -f -s jp.nds uk_v$V.nds /mnt/project-files/tomodachi/patches/tc_uk_v$V.xdelta
-rm -f /tmp/claude-0/s1.nds /tmp/claude-0/s2.nds /tmp/claude-0/s3.nds /tmp/claude-0/s4.nds /tmp/claude-0/s5.nds
-grep -c LOST /tmp/claude-0/apply.log || true
+V=${1:?вкажи версію, напр. 2.3}
+ROOT=$(cd "$(dirname "$0")/.." && pwd)
+W=$ROOT/work; TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
+export TC_JP=${TC_JP:-$W/jp.nds}
+[ -f "$TC_JP" ] || { echo "немає $TC_JP"; exit 1; }
+[ -f "$W/en.nds" ] || { echo "немає $W/en.nds (див. README, розділ «Збірка»)"; exit 1; }
+OUT=$W/uk_v$V.nds
+# 1. тексти + шрифти з кирилицею
+python3 "$ROOT/tools/build.py" "$W/en.nds" "$ROOT/translation/all.json" "$TMP/s1.nds" "$ROOT/font"
+# 2. українська клавіатура
+python3 "$ROOT/tools/kbd.py" "$TMP/s1.nds" "$TMP/s2.nds"
+# 3. графіка з текстом: спрайти, вивіски мапи, фони, вигуки міні-ігор
+cd "$ROOT/tools/gfx"
+python3 apply.py "$TMP/s2.nds" "$TMP/s3.nds" > "$TMP/apply.log"
+python3 mapsigns.py "$TMP/s3.nds" "$TMP/s4.nds" > "$TMP/map.log"
+python3 bgjobs.py "$TMP/s4.nds" "$TMP/s5.nds" > "$TMP/bg.log"
+SPEC=spec_ban python3 apply.py "$TMP/s5.nds" "$OUT" > "$TMP/ban.log"
+# 4. озвучка синтезатором (готові рядки в translation/speech.json)
+python3 "$ROOT/tools/tts/speech_patch.py" "$OUT" "$ROOT/translation/speech.json" "$OUT"
+python3 "$ROOT/tools/tts/hook/apply_hook.py" "$OUT" "$OUT"
+# 5. патч
+mkdir -p "$ROOT/patches"
+xdelta3 -e -9 -f -s "$TC_JP" "$OUT" "$ROOT/patches/tc_uk_v$V.xdelta"
+echo "Готово: $OUT, patches/tc_uk_v$V.xdelta; не влізло підписів: $(grep -c LOST "$TMP/apply.log" || true)"

@@ -1,6 +1,6 @@
 """rewrap.py all.json out.json report.txt -- balanced line breaks (CSS text-wrap: balance + no short orphans)"""
-import sys, json, re, ndspy.rom, ndspy.lz10 as lz, ndspy.narc
-sys.path.insert(0, '/home/user/tc/gfx')
+import sys, os, json, re, ndspy.rom, ndspy.lz10 as lz, ndspy.narc
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'gfx'))
 from label import Font
 R = ndspy.rom.NintendoDSRom.fromFile('/home/user/tc/work/uk_v1.5.nds')
 F = Font(ndspy.narc.NARC(lz.decompress(R.getFileByName('Cmn/Font/FontLD12x_LZ.bin'))).files[0])

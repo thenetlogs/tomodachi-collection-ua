@@ -1,6 +1,6 @@
 """Redraw text labels in NCGR graphics (4bpp, OBJ cells or BG screens) with Ukrainian text."""
-import struct, ndspy.rom, ndspy.lz10 as lz, ndspy.narc, sys
-sys.path.insert(0, '/home/user/tc/tools')
+import struct, ndspy.rom, ndspy.lz10 as lz, ndspy.narc, sys, os
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 import nftr
 from nitro import *
 from collections import Counter

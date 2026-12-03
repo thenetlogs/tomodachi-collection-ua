@@ -1,5 +1,5 @@
 """mapsigns.py in.nds out.nds [preview.png]"""
-import sys, ndspy.rom, ndspy.lz10 as lz, ndspy.narc
+import sys, os, ndspy.rom, ndspy.lz10 as lz, ndspy.narc
 from bgtool import *
 from label import Font
 from collections import Counter
@@ -8,7 +8,7 @@ SIGNS = {'Cityhall': 'Ратуша', 'Diagnosis': 'Профорієнтація'
          'Fountain': 'Фонтан бажань', 'Machine': 'Тестер сумісності', 'News': 'Новини Mii', 'Dome': 'Зала питань',
          'Ranking': 'Рейтинги', 'Shop_costume': 'Крамниця одягу', 'Shop_food': 'Продуктова', 'Shop_item': 'Ломбард',
          'Shop_reform': "Крамниця інтер'єрів", 'Vote': 'Зала голосування'}
-rom = ndspy.rom.NintendoDSRom.fromFile(sys.argv[1]); jp = ndspy.rom.NintendoDSRom.fromFile('/home/user/tc/work/jp.nds')
+rom = ndspy.rom.NintendoDSRom.fromFile(sys.argv[1]); jp = ndspy.rom.NintendoDSRom.fromFile(os.environ.get('TC_JP', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'work', 'jp.nds')))
 font = Font(ndspy.narc.NARC(lz.decompress(rom.getFileByName('Cmn/Font/FontLD08x_LZ.bin'))).files[0])
 prev = []
 R0 = {}

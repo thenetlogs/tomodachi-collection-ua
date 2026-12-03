@@ -1,5 +1,5 @@
 import json, os, shutil, struct, ndspy.rom, ndspy.lz10 as lz, ndspy.narc, sys
-sys.path.insert(0, '/home/user/tc/gfx')
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '.'))
 from nitro import ncgr, ncer
 from PIL import Image
 U = {x['png']: x for x in json.load(open('dump_uk/index.json'))}

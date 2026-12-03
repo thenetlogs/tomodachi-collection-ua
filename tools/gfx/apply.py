@@ -4,14 +4,14 @@ from label import *
 from PIL import ImageDraw
 spec = importlib.import_module(os.environ.get("SPEC", "spec"))
 rom = ndspy.rom.NintendoDSRom.fromFile(sys.argv[1])
-jp = ndspy.rom.NintendoDSRom.fromFile('/home/user/tc/work/jp.nds')
+jp = ndspy.rom.NintendoDSRom.fromFile(os.environ.get('TC_JP', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'work', 'jp.nds')))
 prev = sys.argv[3] if len(sys.argv) > 3 else None
 fonts = {k: Font(ndspy.narc.NARC(lz.decompress(rom.getFileByName(f'Cmn/Font/FontLD{k}x_LZ.bin'))).files[0]) for k in ('08', '10', '12')}
 Font.star = fonts['08']
 class _F(dict):
     def __missing__(self, k):
         # 'T18' -> Inter Black 18px
-        self[k] = TTFont('/usr/share/fonts/opentype/inter/Inter-Black.otf', int(k[1:])); return self[k]
+        self[k] = TTFont(os.environ.get('TC_INTER', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'fonts', 'Inter-Black.otf')), int(k[1:])); return self[k]
 fonts = _F(fonts)
 report = []
 import copy

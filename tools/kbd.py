@@ -1,6 +1,6 @@
 """Patch soft keyboard: replace kana (Hira/Kata) char tables in arm9 with Ukrainian.
 usage: kbd.py in.nds out.nds"""
-import sys, ndspy.rom, ndspy.codeCompression as cc
+import sys, os, ndspy.rom, ndspy.codeCompression as cc
 rom = ndspy.rom.NintendoDSRom.fromFile(sys.argv[1])
 d = bytearray(cc.decompress(rom.arm9))
 HIRA = '﻿あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよ！？らりるれろわをん、。ー'
@@ -44,7 +44,7 @@ rom.files[ovs[79].fileID] = bytes(o)
 # kana index tabs (a/ka/sa...) in Mii lists: Cyrillic names all go to 'Other', so the
 # 10 tabs stay as empty buttons. Their text is a separate 16x16 OAM (first OAM of cells 3..22):
 # zero its tiles so only the button underneath shows.
-sys.path.insert(0, '/home/user/tc/gfx')
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'gfx'))
 from nitro import ncer, ncgr, shift_of, oam_tiles
 import ndspy.narc, ndspy.lz10 as lz
 for a in ('List_MiiList', 'List_RightJobList', 'List_TushinList', 'List_WriteSongList'):

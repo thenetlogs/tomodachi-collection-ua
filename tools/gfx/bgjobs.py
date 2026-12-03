@@ -7,7 +7,7 @@ from collections import Counter
 from PIL import Image
 import spec_bg
 rom = ndspy.rom.NintendoDSRom.fromFile(sys.argv[1])
-jprom = ndspy.rom.NintendoDSRom.fromFile('/home/user/tc/work/jp.nds')
+jprom = ndspy.rom.NintendoDSRom.fromFile(os.environ.get('TC_JP', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'work', 'jp.nds')))
 prev = sys.argv[3] if len(sys.argv) > 3 else None
 fonts = {k: Font(ndspy.narc.NARC(lz.decompress(rom.getFileByName(f'Cmn/Font/FontLD{k}x_LZ.bin'))).files[0]) for k in ('08', '10', '12')}
 Font.star = fonts['08']
