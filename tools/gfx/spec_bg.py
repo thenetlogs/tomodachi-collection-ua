@@ -27,5 +27,6 @@ JOBS[T(136)] = {('BG_down.NCGR', 'Window_shop.NSCR'): [((194, 70, 207, 78), '¥'
 SL = 'Scn/List/List_ShopList_LZ.bin'
 JOBS[SL] = {('BG_list.NCGR', f'BG_S{n}_frame.NSCR'): [((104, 168, 119, 175), '¥', {'font': '08', 'align': 'r'})] for n in ('costume', 'food', 'item', 'reform')}
 JOBS[SL][('BG_list.NCGR', 'Window_shop.NSCR')] = [((200, 64, 207, 79), '¥', {'font': '10'})]
-# title screen: EN patch credit line (keep the (c) Nintendo line below)
-JOBS['Scn/Map/SceneMap2WndTitle_LZ.bin'] = {('Fw_title.NCGR', 'Fw_title.NSCR'): [((5, 156, 140, 176), ['Англ. переклад: jjjewel./Не для продажу чи оренди.', 'Англ. переклад: jjjewel./Не для продажу.'], {'font': '08', 'align': 'l', 'outline': 'auto', 'lsp': 1})]}
+# title screen: логотип «ТОМОДАЧІ / КОЛЕКШН» як на обкладинці + рядок про переклад (рядок (c) Nintendo нижче лишаємо)
+JOBS['Scn/Map/SceneMap2WndTitle_LZ.bin'] = {('Fw_title.NCGR', 'Fw_title.NSCR'): [((48, 38, 207, 135), [], {'logo': 'assets/title_logo_ua.png', 'at': (57, 58), 'pal': 'Fw_title.NCLR', 'bank': 2, 'fill': 12, 'fill1': 15}),
+    ((5, 156, 140, 176), ['Укр. переклад: thenetlogs/Не для продажу чи оренди.', 'Укр. переклад: thenetlogs/Не для продажу.'], {'font': '08', 'align': 'l', 'outline': 'auto', 'lsp': 1})]}

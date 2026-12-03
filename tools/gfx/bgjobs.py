@@ -44,6 +44,22 @@ for arc, items in spec_bg.JOBS.items():
                 elif not o.get('keep'):
                     for y in range(y0, y1 + 1):
                         for x in range(x0, x1 + 1): img[y][x] = bg
+                if o.get('logo'):
+                    # титульний екран: стерти японський логотип і вставити готову картинку (assets/), кольори з банку палітри
+                    P0 = nclr(A.files[fn.index(o['pal'])]); pbk = o['bank']; src = [r[:] for r in jimg]
+                    near = lambda x, y: any(src[j][i][0] == 0 for j in range(max(0, y - 3), y + 4) for i in range(max(0, x - 3), min(256, x + 4)))
+                    for y in range(y0, y1 + 1):
+                        for x in range(x0, x1 + 1):
+                            c, pb = src[y][x]; img[y][x] = src[y][x]
+                            if pb == pbk and c not in (0, o['fill']) and not near(x, y): img[y][x] = (o['fill'], pbk)
+                            elif pb != pbk and c != o['fill1'] and not near(x, y) and x < x1 - 3 and y < y1 - 11: img[y][x] = (o['fill1'], pb)
+                    LI = Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), o['logo'])).convert('RGBA'); lx, ly = o['at']
+                    for y in range(LI.height):
+                        for x in range(LI.width):
+                            px = LI.getpixel((x, y))
+                            if px[3] > 128: img[ly + y][lx + x] = (min(range(16), key=lambda i: sum((a_ - b_) ** 2 for a_, b_ in zip(P0[pbk * 16 + i][:3], px[:3]))), pbk)
+                    print(arc.split('/')[-1], sc, 'logo', o['logo'])
+                    continue
                 cand = [(t, k) for t in texts for k in ([o['font']] if 'font' in o else ['10', '08'])]
                 for t, k in cand:
                     ls = t.split('/'); dr = [fonts[k].draw(l) for l in ls]
