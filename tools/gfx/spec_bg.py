@@ -22,10 +22,10 @@ for n, sc, b, t in [(100, 'BG_frame0.NSCR', (98, 22, 165, 32), 'Гіпноз'), 
     JOBS.setdefault(T(n), {})[('BG_up.NCGR', sc)] = [(b, t, J())]
 JOBS[T(117)] = {('BG_up.NCGR', 'BG_frame.NSCR'): [((100, 32, 200, 46), 'Дивись туди!', J()), ((42, 35, 77, 44), ['Базово'], dict(font='10'))],
                 ('BG_up.NCGR', 'BG_frame2.NSCR'): [((100, 32, 200, 46), 'Дивись туди!', J()), ((40, 35, 80, 44), ['Стандарт', 'Станд.'], dict(font='10'))]}
-JOBS[T(136)] = {('BG_down.NCGR', 'Window_shop.NSCR'): [((194, 70, 207, 78), 'грн', dict(font='08', align='r'))]}
+JOBS[T(136)] = {('BG_down.NCGR', 'Window_shop.NSCR'): [((194, 70, 207, 78), '¥', dict(font='08', align='r'))]}
 # shop list: yen in the wallet box (4 frames) and in the "how many" dialog price field
 SL = 'Scn/List/List_ShopList_LZ.bin'
-JOBS[SL] = {('BG_list.NCGR', f'BG_S{n}_frame.NSCR'): [((104, 168, 119, 175), 'грн', {'font': '08', 'align': 'r'})] for n in ('costume', 'food', 'item', 'reform')}
+JOBS[SL] = {('BG_list.NCGR', f'BG_S{n}_frame.NSCR'): [((104, 168, 119, 175), '¥', {'font': '08', 'align': 'r'})] for n in ('costume', 'food', 'item', 'reform')}
 JOBS[SL][('BG_list.NCGR', 'Window_shop.NSCR')] = [((200, 64, 207, 79), '¥', {'font': '10'})]
 # title screen: EN patch credit line (keep the (c) Nintendo line below)
 JOBS['Scn/Map/SceneMap2WndTitle_LZ.bin'] = {('Fw_title.NCGR', 'Fw_title.NSCR'): [((5, 156, 140, 176), ['Англ. переклад: jjjewel./Не для продажу чи оренди.', 'Англ. переклад: jjjewel./Не для продажу.'], {'font': '08', 'align': 'l', 'outline': 'auto', 'lsp': 1})]}

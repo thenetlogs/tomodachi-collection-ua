@@ -66,12 +66,12 @@ for a in ('List_AlbumList', 'List_TushinItemList'):
     JOBS[f'Scn/List/{a}_LZ.bin'] = cats('Obj_TushinEtc_list.NCER', 18, FOOD) + cats('Obj_TushinEtc_list.NCER', 37, ALB)
 for a in ('List_ChangeRoomList', 'List_TouchList'):
     JOBS[f'Scn/List/{a}_LZ.bin'] = cats('Obj_Touch_list.NCER', 18, FOOD) + cats('Obj_Touch_list.NCER', 37, ALB[1:])
-JOBS['Scn/List/List_ShopList_LZ.bin'] = cats('Obj_Shop_list.NCER', 28, FOOD) + [('cell', 'Obj_list.NCGR', 'Obj_Shop_list.NCER', 48, ['грн'], {'font': '08', 'maxw': 14, 'align': 'r'})]
+JOBS['Scn/List/List_ShopList_LZ.bin'] = cats('Obj_Shop_list.NCER', 28, FOOD) + [('cell', 'Obj_list.NCGR', 'Obj_Shop_list.NCER', 48, ['¥'], {'font': '08', 'maxw': 14, 'align': 'r'})]
 
 # ---- scenes batch 1 ----
 S = lambda n: f'Scn/Scene/{n}_LZ.bin'
 def box(x0, y0, x1, y1, **k): return dict(region=(x0, y0, x1, y1), center='diff', **k)
-JOBS[S('SceneMap2')] = [('cell', 'Obj_down.NCGR', 'Obj_down.NCER', 32, ['грн'], {'font': '08', 'maxw': 14, 'align': 'r'})]
+JOBS[S('SceneMap2')] = [('cell', 'Obj_down.NCGR', 'Obj_down.NCER', 32, ['¥'], {'font': '08', 'maxw': 14, 'align': 'r'})]
 FL = []
 for c in range(0, 8, 2):
     FL += [('cell', 'Obj_up.NCGR', 'OBJ_up.NCER', c, 'Профіль', box(16, -90, 64, -80)),
@@ -85,7 +85,7 @@ for c in range(0, 8, 2):
 JOBS[S('SceneFriendList')] = FL
 JOBS[S('SceneMiiNews')] = [('cell', 'Obj_down.NCGR', 'Obj_down.NCER', c, 'Далі') for c in (7, 8)]
 JOBS[S('SceneMiiTouch')] = [
-    ('cell', 'Obj_down.NCGR', 'Obj_down.NCER', 30, ['грн'], {'font': '08', 'maxw': 14, 'align': 'r'}),
+    ('cell', 'Obj_down.NCGR', 'Obj_down.NCER', 30, ['¥'], {'font': '08', 'maxw': 14, 'align': 'r'}),
     ('cell', 'Obj_down.NCGR', 'Obj_down.NCER', 31, ['Мелодія', 'Мелод.'], box(-84, -82, -50, -73, font='08', align='l')),
     ('cell', 'Obj_down.NCGR', 'Obj_down.NCER', 40, ['Список']), ('cell', 'Obj_down.NCGR', 'Obj_down.NCER', 41, ['Список']),
     ('cell', 'Obj_up.NCGR', 'Obj_up.NCER', 27, ['Пара'], {'font': '08'}),
@@ -96,7 +96,7 @@ JOBS[S('SceneMiiTouch')] = [
     ('cell', 'Obj_up.NCGR', 'Obj_up.NCER', 32, ['Найулюбл.', 'Улюбл.'], box(-124, -46, -92, -36, font='08', align='l', color=8, bg=5, outline=-1, dx=1)),
     ('cell', 'Obj_up.NCGR', 'Obj_up.NCER', 32, ['Ситість', 'Голод'], box(4, -46, 40, -36, font='08', align='l', dx=1)),
     ('cell', 'Obj_up.NCGR', 'Obj_up.NCER', 32, ['Любе'], box(-123, -10, -100, 0, font='08', align='l', color=8, bg=2)),
-    ('cell', 'Obj_up.NCGR', 'Obj_up.NCER', 32, ['друзі'], box(1, 10, 31, 22, font='08', align='l', color=8, bg=2, outline=-1, dx=2, oams=[10])),
+    ('cell', 'Obj_up.NCGR', 'Obj_up.NCER', 32, ['Друзі'], box(4, 10, 31, 22, font='08', align='l', color=8, bg=2, outline=-1, dx=1, oams=[10])),
     ('cell', 'Obj_up.NCGR', 'Obj_up.NCER', 32, ['Нелюбе'], box(-123, 62, -88, 72, font='08', align='l', color=8, bg=2, outline=-1)),
     ('cell', 'Obj_up.NCGR', 'Obj_up.NCER', 86, ['Гортати'], box(64, -91, 118, -80, font='08', align='l')),
     ('cell', 'Obj_up.NCGR', 'Obj_up.NCER', 87, ['Гортати'], box(64, -91, 118, -80, font='08', align='l')),
