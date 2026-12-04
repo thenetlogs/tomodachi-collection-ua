@@ -57,6 +57,9 @@ def is_speech(jp, loose=True):
     # mostly-katakana speech lines with a stray hiragana word (e.g. 'このマンションガ…')
     return len(KATA1.findall(s)) >= 0.6 * len(s) and len(s) >= 6
 
+def same_word(jp):
+    return re.sub(r'\{08ff[0-9a-f]+\}|<[^>]*>|[ーッ！!？?、。,.．＿_・\s「」]', '', jp)
+
 PAIR_FILES = ['Talk','TalkCool','TalkDry','TalkNagomi','TalkNori','Trouble','News','MiniContents','Select','Miitouch','Contents','Etc']
 OFFSETS = {'Item':255, 'Costume':300, 'Job':120}
 
@@ -66,7 +69,9 @@ def main(dump, alljs, outp):
         f = f'Msg_Tmd{short}MsgJP_LZ.bin'; L = D[f]; tr = T.get(f, {}); o = {}
         for i in range(len(L) - 1):
             a, b = L[i], L[i+1]
-            if str(a['id']) not in tr or str(b['id']) in tr or not is_speech(b['jp']) or is_speech(a['jp'], False): continue
+            if str(a['id']) not in tr or str(b['id']) in tr or not is_speech(b['jp']): continue
+            # katakana display line (interjections like ヤッホー！): accept only if the next line is the same word, stretched
+            if is_speech(a['jp'], False) and same_word(a['jp']) != same_word(b['jp']): continue
             jp = b['jp']; m = re.match(r'^((?:<[^>]*>)*)', jp); pre = m.group(1)
             if '<\\' in jp[len(pre):]: continue          # sung / shaped lines: keep Japanese
             o[str(b['id'])] = gen(tr[str(a['id'])], pre)
