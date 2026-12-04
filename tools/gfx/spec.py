@@ -103,7 +103,7 @@ JOBS[S('SceneMiiTouch')] = [
 ]
 
 # ---- scenes batch 2 ----
-JOBS[S('SceneOption')] = [('cell', 'Obj_down.NCGR', 'Obj_down.NCER', 27, 'ДП'), ('cell', 'Obj_down.NCGR', 'Obj_down.NCER', 28, 'ПП')]
+JOBS[S('SceneOption')] = [('cell', 'Obj_down.NCGR', 'Obj_down.NCER', 27, 'ДП', {'color': 8, 'outline': 1}), ('cell', 'Obj_down.NCGR', 'Obj_down.NCER', 28, 'ПП', {'color': 8, 'outline': 1})]
 JOBS[S('SceneShop')] = [('cell', 'Obj_up.NCGR', 'Obj_up.NCER', 4, ['Акція!!', 'Акція!'], box(-123, 50, -89, 60))]
 VOTE = {15: ('Карі', 'Рамен'), 18: ('Море', 'Гори'), 19: ('Окуляри', 'Лінзи'), 20: (['Навчання', 'Уроки'], 'Сон')}
 JOBS[S('SceneVote')] = []
