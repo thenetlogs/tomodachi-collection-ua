@@ -21,6 +21,8 @@ cd "$ROOT/tools/gfx"
 python3 apply.py "$TMP/s2.nds" "$TMP/s3.nds" > "$TMP/apply.log"
 python3 mapsigns.py "$TMP/s3.nds" "$TMP/s4.nds" > "$TMP/map.log"
 python3 bgjobs.py "$TMP/s4.nds" "$TMP/s5.nds" > "$TMP/bg.log"
+# 3б. цілі екрани, перемальовані Сергієм у редакторі (assets/redraw/*.png, статус «Готово»)
+python3 redraws.py "$TMP/s5.nds" "$TMP/s5b.nds" > "$TMP/redraw.log" && mv "$TMP/s5b.nds" "$TMP/s5.nds"
 SPEC=spec_ban python3 apply.py "$TMP/s5.nds" "$OUT" > "$TMP/ban.log"
 # 4. озвучка синтезатором (готові рядки в translation/speech.json)
 python3 "$ROOT/tools/tts/speech_patch.py" "$OUT" "$ROOT/translation/speech.json" "$OUT"
