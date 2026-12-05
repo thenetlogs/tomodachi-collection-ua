@@ -45,16 +45,19 @@ for f in sorted(glob.glob(os.path.join(H, 'assets', 'redraw', '*.png'))):
             wq = [(None if p[3] < 128 else q(p)) for p in want]
             if wq == cur: continue
             changed += 1
+            # банк — з найменшою сумарною похибкою кольору (а не кількістю промахів): інакше тайл,
+            # де мало пікселів літери й багато фону, брав банк фону, і літера ставала сірою (квадратики на DSi)
             best = None
             for pb in sorted(range(nb), key=lambda k: k != img[cell[0][1]][cell[0][0]][1]):
                 lut = {q(P[pb * 16 + i]): i for i in range(15, 0, -1)}
-                err = sum(1 for c in wq if c is not None and c not in lut)
-                if best is None or err < best[0]: best = (err, pb, lut)
-                if err == 0: break
-            err, pb, lut = best
+                full = [(i, q(P[pb * 16 + i])) for i in range(1, 16)]
+                cost = sum(min(sum((a - d) ** 2 for a, d in zip(t[1], c)) for t in full) for c in wq if c is not None and c not in lut)
+                if best is None or cost < best[0]: best = (cost, pb, lut, full)
+                if cost == 0: break
+            _, pb, lut, full = best
+            err = sum(1 for c in wq if c is not None and c not in lut)
             if err:
                 miss += err
-                full = [(i, q(P[pb * 16 + i])) for i in range(1, 16)]
             for (x, y), c in zip(cell, wq):
                 if c is None: img[y][x] = (0, pb)
                 elif c in lut: img[y][x] = (lut[c], pb)

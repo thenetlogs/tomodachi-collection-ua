@@ -6,6 +6,30 @@ from label import Font
 from collections import Counter
 from PIL import Image
 import spec_bg
+def encode_keep(img, base, reserved, cap, w=32):
+    tiles = [list(base[t]) if t in reserved else [0] * 64 for t in range(max(reserved, default=-1) + 1)]
+    index = {}
+    for t in sorted(reserved): index.setdefault(tuple(base[t]), t)
+    free = (t for t in range(cap) if t not in reserved)
+    ents = []
+    for ty in range(len(img) // 8):
+        for tx in range(w):
+            cell = [img[ty * 8 + k // 8][tx * 8 + k % 8] for k in range(64)]
+            banks = [b for c, b in cell if c]
+            pb = max(set(banks), key=banks.count) if banks else 0
+            px = tuple(c for c, b in cell); found = None
+            for hf in (0, 1):
+                for vf in (0, 1):
+                    v = tuple(px[(7 - k // 8 if vf else k // 8) * 8 + (7 - k % 8 if hf else k % 8)] for k in range(64))
+                    if v in index: found = (index[v], hf, vf); break
+                if found: break
+            if not found:
+                t = next(free)
+                while len(tiles) <= t: tiles.append([0] * 64)
+                tiles[t] = list(px); index[px] = t; found = (t, 0, 0)
+            t, hf, vf = found
+            ents.append(t | (hf << 10) | (vf << 11) | (pb << 12))
+    return tiles, ents
 rom = ndspy.rom.NintendoDSRom.fromFile(sys.argv[1])
 jprom = ndspy.rom.NintendoDSRom.fromFile(os.environ.get('TC_JP', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'work', 'jp.nds')))
 prev = sys.argv[3] if len(sys.argv) > 3 else None
@@ -79,8 +103,17 @@ for arc, items in spec_bg.JOBS.items():
                         if 0 <= X < 256 and 0 <= Y < len(img): img[Y][X] = col
             imgs.append((sc, img))
         allimg = [row for sc, img in imgs for row in img]
-        tiles, ents = encode(allimg)
-        g = ncgr(A.files[fn.index(cg)]); cap = g['dsize'] // 32; assert len(tiles) <= cap, (arc, cg, len(tiles), cap)
+        g = ncgr(A.files[fn.index(cg)]); cap = g['dsize'] // 32
+        # screens of this archive we do not redraw may share this NCGR: keep every tile they reference
+        # at its index, and pack the redrawn screens' tiles into the remaining slots
+        mine = {sc for sc, _ in imgs}
+        reserved = set()
+        for f in fn:
+            if f.endswith('NSCR') and f not in mine and (f[:-5] + '.NCGR' == cg or f[:-5] + '.NCGR' not in fn):
+                reserved |= {v & 0x3ff for v, in struct.iter_unpack('<H', A.files[fn.index(f)][0x24:0x24 + (len(A.files[fn.index(f)]) - 0x24) // 2 * 2])}
+        reserved = {t for t in reserved if t < len(te)}
+        tiles, ents = encode_keep(allimg, te, reserved, cap)
+        assert len(tiles) <= cap, (arc, cg, len(tiles), cap)
         d = bytearray(A.files[fn.index(cg)]); bb = bytearray()
         for t in tiles + [[0] * 64] * (cap - len(tiles)):
             for k in range(0, 64, 2): bb.append(t[k] | (t[k + 1] << 4))
