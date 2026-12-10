@@ -47,3 +47,28 @@ def write_bg(ncgr_bytes, nscr_bytes, tiles, ents):
     s = bytearray(nscr_bytes)
     for i, v in enumerate(ents): struct.pack_into('<H', s, 0x24 + i * 2, v)
     return bytes(d), bytes(s)
+
+def encode_keep(img, base, reserved, cap, w=32):
+    tiles = [list(base[t]) if t in reserved else [0] * 64 for t in range(max(reserved, default=-1) + 1)]
+    index = {}
+    for t in sorted(reserved): index.setdefault(tuple(base[t]), t)
+    free = (t for t in range(cap) if t not in reserved)
+    ents = []
+    for ty in range(len(img) // 8):
+        for tx in range(w):
+            cell = [img[ty * 8 + k // 8][tx * 8 + k % 8] for k in range(64)]
+            banks = [b for c, b in cell if c]
+            pb = max(set(banks), key=banks.count) if banks else 0
+            px = tuple(c for c, b in cell); found = None
+            for hf in (0, 1):
+                for vf in (0, 1):
+                    v = tuple(px[(7 - k // 8 if vf else k // 8) * 8 + (7 - k % 8 if hf else k % 8)] for k in range(64))
+                    if v in index: found = (index[v], hf, vf); break
+                if found: break
+            if not found:
+                t = next(free)
+                while len(tiles) <= t: tiles.append([0] * 64)
+                tiles[t] = list(px); index[px] = t; found = (t, 0, 0)
+            t, hf, vf = found
+            ents.append(t | (hf << 10) | (vf << 11) | (pb << 12))
+    return tiles, ents

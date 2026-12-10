@@ -22,6 +22,11 @@ python3 apply.py "$TMP/s2.nds" "$TMP/s3.nds" > "$TMP/apply.log"
 python3 mapsigns.py "$TMP/s3.nds" "$TMP/s4.nds" > "$TMP/map.log"
 python3 bgjobs.py "$TMP/s4.nds" "$TMP/s5.nds" > "$TMP/bg.log"
 # 3б. цілі екрани, перемальовані Сергієм у редакторі (assets/redraw/*.png, статус «Готово»)
+# REDRAW_FULL=тека — свіжі цілі екрани з редактора (tools/gfx/editor_pull.py): стають різницею відносно s5 в assets/redraw
+if [ -n "$REDRAW_FULL" ]; then
+  cp "$REDRAW_FULL"/*_screen.png assets/redraw/
+  python3 redraws.py --diff "$TMP/s5.nds" "$REDRAW_FULL"/*_screen.png > "$TMP/redraw_diff.log"
+fi
 python3 redraws.py "$TMP/s5.nds" "$TMP/s5b.nds" > "$TMP/redraw.log" && mv "$TMP/s5b.nds" "$TMP/s5.nds"
 SPEC=spec_ban python3 apply.py "$TMP/s5.nds" "$OUT" > "$TMP/ban.log"
 # 4. озвучка синтезатором (готові рядки в translation/speech.json)
