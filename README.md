@@ -103,7 +103,7 @@ xdelta3 -d -s "Tomodachi Collection (Japan) (Rev 1).nds" tc_uk_v2.7.1.xdelta "To
 mkdir -p work
 cp "/шлях/до/Tomodachi Collection (Japan) (Rev 1).nds" work/jp.nds
 xdelta3 -d -s work/jp.nds Tomodachi_Collection_EN_v1.0.xdelta work/en.nds
-tools/make_all.sh 2.7.1      # → work/uk_v2.7.1.nds, patches/tc_uk_v2.7.1.1.xdelta і .bps
+tools/make_all.sh 2.7.1      # → work/uk_v2.7.1.nds, patches/tc_uk_v2.7.1.xdelta і .bps
 ```
 
 ### Як влаштована збірка
