@@ -1,8 +1,8 @@
 """editor_pull.py DBDIR OUTDIR -- малюнки зі статусом «Готово» з редактора перемальовки -> PNG для збірки.
 DBDIR: тека з JSON-документами колекції drawings (ArtifactData query status==done, out_dir=...).
-OUTDIR/screen/<id>.png — цілі BG-екрани (id закінчується на _screen): make_all.sh бере їх через REDRAW_FULL=OUTDIR/screen,
-перетворює на «лише різницю» (redraws.py --diff) у assets/redraw і вставляє.
-OUTDIR/tex/, OUTDIR/obj/ — 3D-текстури та спрайти: поки що лише складаються сюди, вставка — окремим кроком.
+OUTDIR/screen/<id>.png — цілі BG-екрани (id закінчується на _screen), OUTDIR/tex/ — 3D-текстури (Mdl__…):
+REDRAW_FULL=OUTDIR tools/make_all.sh VER перетворює їх на «лише різницю» (redraws.py/texins.py --diff) і вставляє.
+OUTDIR/obj/ — спрайти: поки що лише складаються сюди, вставки ще нема.
 Малюнок «Готово» без png = «змін не треба», пропускається."""
 import sys, os, json, glob, base64, io
 from PIL import Image

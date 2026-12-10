@@ -22,12 +22,23 @@ python3 apply.py "$TMP/s2.nds" "$TMP/s3.nds" > "$TMP/apply.log"
 python3 mapsigns.py "$TMP/s3.nds" "$TMP/s4.nds" > "$TMP/map.log"
 python3 bgjobs.py "$TMP/s4.nds" "$TMP/s5.nds" > "$TMP/bg.log"
 # 3б. цілі екрани, перемальовані Сергієм у редакторі (assets/redraw/*.png, статус «Готово»)
-# REDRAW_FULL=тека — свіжі цілі екрани з редактора (tools/gfx/editor_pull.py): стають різницею відносно s5 в assets/redraw
+# REDRAW_FULL=тека з tools/gfx/editor_pull.py (screen/, tex/) — свіжі малюнки «Готово» з редактора:
+# стають різницею відносно поточного ROM в assets/redraw (екрани) і assets/redraw_tex (3D-текстури)
 if [ -n "$REDRAW_FULL" ]; then
-  cp "$REDRAW_FULL"/*_screen.png assets/redraw/
-  python3 redraws.py --diff "$TMP/s5.nds" "$REDRAW_FULL"/*_screen.png > "$TMP/redraw_diff.log"
+  if ls "$REDRAW_FULL"/screen/*.png >/dev/null 2>&1; then
+    cp "$REDRAW_FULL"/screen/*.png assets/redraw/
+    python3 redraws.py --diff "$TMP/s5.nds" "$REDRAW_FULL"/screen/*.png > "$TMP/redraw_diff.log"
+  fi
+  if ls "$REDRAW_FULL"/tex/*.png >/dev/null 2>&1; then
+    mkdir -p assets/redraw_tex && cp "$REDRAW_FULL"/tex/*.png assets/redraw_tex/
+    python3 texins.py --diff "$TMP/s5.nds" "$REDRAW_FULL"/tex/*.png > "$TMP/tex_diff.log"
+  fi
 fi
 python3 redraws.py "$TMP/s5.nds" "$TMP/s5b.nds" > "$TMP/redraw.log" && mv "$TMP/s5b.nds" "$TMP/s5.nds"
+# 3в. 3D-текстури, перемальовані в редакторі (assets/redraw_tex/*.png)
+if ls assets/redraw_tex/*.png >/dev/null 2>&1; then
+  python3 texins.py "$TMP/s5.nds" "$TMP/s5b.nds" > "$TMP/tex.log" && mv "$TMP/s5b.nds" "$TMP/s5.nds"
+fi
 SPEC=spec_ban python3 apply.py "$TMP/s5.nds" "$OUT" > "$TMP/ban.log"
 # 4. озвучка синтезатором (готові рядки в translation/speech.json)
 python3 "$ROOT/tools/tts/speech_patch.py" "$OUT" "$ROOT/translation/speech.json" "$OUT"
