@@ -41,7 +41,7 @@
 - **`tc_uk_v….bps`** — найпоширеніший формат, його розуміють Rom Patcher JS, Floating IPS (Flips), більшість онлайн-патчерів і сайтів. Бери його, якщо не знаєш, що обрати.
 - **`tc_uk_v….xdelta`** — для xdelta UI, Delta Patcher і `xdelta3`.
 
-Обидва накладаються лише на чистий японський ROM (див. крок 1). У BPS вбудована перевірка: якщо ROM не той, патчер про це скаже. Результат має той самий розмір, що й оригінал (64 МБ), MD5 для v2.6.2: `B603448E6728611AD97F50DE2A43A4FF`.
+Обидва накладаються лише на чистий японський ROM (див. крок 1). У BPS вбудована перевірка: якщо ROM не той, патчер про це скаже. Результат має той самий розмір, що й оригінал (64 МБ), MD5 для v2.7: `F36A9523F9D4E3B1065D869635D23E67`.
 
 ### 3. Наклади патч
 
@@ -54,7 +54,7 @@
 Інші варіанти: для `.bps` — [Floating IPS](https://github.com/Alcaro/Flips/releases) (Windows, Linux); для `.xdelta` — [Delta Patcher](https://github.com/marco-calautti/DeltaPatcher/releases) (Windows, macOS, Linux) або в терміналі:
 
 ```sh
-xdelta3 -d -s "Tomodachi Collection (Japan) (Rev 1).nds" tc_uk_v2.6.2.xdelta "Tomodachi Collection UA.nds"
+xdelta3 -d -s "Tomodachi Collection (Japan) (Rev 1).nds" tc_uk_v2.7.xdelta "Tomodachi Collection UA.nds"
 ```
 
 ### 4. Запусти
@@ -66,7 +66,7 @@ xdelta3 -d -s "Tomodachi Collection (Japan) (Rev 1).nds" tc_uk_v2.6.2.xdelta "To
 
 ## Відомі нюанси
 
-- Вивіски будівель на мапі лишаються японськими, над ними є маленький український підпис. Частину графіки вже перемальовано вручну (титул, 8 карток будівель на мапі, 5 рейтингів), решту ще перемальовуємо.
+- Вивіски будівель на мапі лишаються японськими, над ними є маленький український підпис. Частину графіки вже перемальовано вручну (титул, 14 карток будівель на мапі, 7 рейтингів, Mii News, рамки кількох міні-ігор), решту ще перемальовуємо.
 - Імена Mii пиши українською клавіатурою, і гра прочитає їх синтезатором. Звучання з японським акцентом, так задумано.
 - Знайшов помилку чи кривий переклад? Відкрий [issue](../../issues) зі скріншотом.
 
@@ -103,7 +103,7 @@ xdelta3 -d -s "Tomodachi Collection (Japan) (Rev 1).nds" tc_uk_v2.6.2.xdelta "To
 mkdir -p work
 cp "/шлях/до/Tomodachi Collection (Japan) (Rev 1).nds" work/jp.nds
 xdelta3 -d -s work/jp.nds Tomodachi_Collection_EN_v1.0.xdelta work/en.nds
-tools/make_all.sh 2.6.2      # → work/uk_v2.6.2.nds, patches/tc_uk_v2.6.2.xdelta і .bps
+tools/make_all.sh 2.7      # → work/uk_v2.7.nds, patches/tc_uk_v2.7.xdelta і .bps
 ```
 
 ### Як влаштована збірка
