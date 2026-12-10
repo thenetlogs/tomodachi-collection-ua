@@ -41,7 +41,7 @@
 - **`tc_uk_v….bps`** — найпоширеніший формат, його розуміють Rom Patcher JS, Floating IPS (Flips), більшість онлайн-патчерів і сайтів. Бери його, якщо не знаєш, що обрати.
 - **`tc_uk_v….xdelta`** — для xdelta UI, Delta Patcher і `xdelta3`.
 
-Обидва накладаються лише на чистий японський ROM (див. крок 1). У BPS вбудована перевірка: якщо ROM не той, патчер про це скаже. Результат має той самий розмір, що й оригінал (64 МБ), MD5 для v2.6.1: `699C58336F32052753A1813A04F908D0`.
+Обидва накладаються лише на чистий японський ROM (див. крок 1). У BPS вбудована перевірка: якщо ROM не той, патчер про це скаже. Результат має той самий розмір, що й оригінал (64 МБ), MD5 для v2.6.2: `B603448E6728611AD97F50DE2A43A4FF`.
 
 ### 3. Наклади патч
 
@@ -54,7 +54,7 @@
 Інші варіанти: для `.bps` — [Floating IPS](https://github.com/Alcaro/Flips/releases) (Windows, Linux); для `.xdelta` — [Delta Patcher](https://github.com/marco-calautti/DeltaPatcher/releases) (Windows, macOS, Linux) або в терміналі:
 
 ```sh
-xdelta3 -d -s "Tomodachi Collection (Japan) (Rev 1).nds" tc_uk_v2.6.1.xdelta "Tomodachi Collection UA.nds"
+xdelta3 -d -s "Tomodachi Collection (Japan) (Rev 1).nds" tc_uk_v2.6.2.xdelta "Tomodachi Collection UA.nds"
 ```
 
 ### 4. Запусти
@@ -103,7 +103,7 @@ xdelta3 -d -s "Tomodachi Collection (Japan) (Rev 1).nds" tc_uk_v2.6.1.xdelta "To
 mkdir -p work
 cp "/шлях/до/Tomodachi Collection (Japan) (Rev 1).nds" work/jp.nds
 xdelta3 -d -s work/jp.nds Tomodachi_Collection_EN_v1.0.xdelta work/en.nds
-tools/make_all.sh 2.6.1      # → work/uk_v2.6.1.nds, patches/tc_uk_v2.6.1.xdelta і .bps
+tools/make_all.sh 2.6.2      # → work/uk_v2.6.2.nds, patches/tc_uk_v2.6.2.xdelta і .bps
 ```
 
 ### Як влаштована збірка
