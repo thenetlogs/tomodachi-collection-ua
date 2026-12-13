@@ -93,7 +93,7 @@ xdelta3 -d -s "Tomodachi Collection (Japan) (Rev 1).nds" tc_uk_v2.7.1.xdelta "To
 
 ### Що потрібно
 
-- Python 3.10+, `pip install ndspy pillow`
+- Python 3.10+, `pip install ndspy pillow`; для Pillow потрібен libraqm (`brew install libraqm` / `apt install libraqm0`), без нього вигуки міні-ігор рендеряться інакше і ROM не збігається з релізом
 - `xdelta3`
 - У теці `work/` (її немає в git):
   - `work/jp.nds` — чистий JP ROM v1.1 (MD5 вище);

@@ -33,8 +33,11 @@ class Font:
 class TTFont:
     """thresholded TrueType font, duck-types Font.draw"""
     def __init__(self, path, size, thr=110):
-        from PIL import ImageFont
-        self.f = ImageFont.truetype(path, size); self.thr = thr
+        from PIL import ImageFont, features
+        # Лише RAQM: з ним зібрано всі релізи; BASIC дає інші пікселі після порогу (інший ROM).
+        if not features.check('raqm'):
+            sys.exit('Pillow без libraqm: встанови його (macOS: brew install libraqm; Debian: apt install libraqm0)')
+        self.f = ImageFont.truetype(path, size, layout_engine=ImageFont.Layout.RAQM); self.thr = thr
     def draw(self, text, spacing=0):
         from PIL import ImageDraw
         W = int(self.f.getlength(text)) + 8 + abs(spacing) * len(text); H = self.f.size * 2

@@ -5,6 +5,8 @@
 #             work/en.nds — той самий ROM з англ. патчем CarlosA49 (Tomodachi_Collection_EN_v1.0.xdelta)
 #   результат: work/uk_vVER.nds, patches/tc_uk_vVER.xdelta і patches/tc_uk_vVER.bps
 set -e
+# Pillow на macOS знаходить libraqm з Homebrew лише так (DYLD_* SIP скидає до запуску bash, тому тут)
+[ "$(uname)" = Darwin ] && export DYLD_LIBRARY_PATH=${DYLD_LIBRARY_PATH:-/opt/homebrew/lib}
 V=${1:?вкажи версію, напр. 2.3}
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 W=$ROOT/work; TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
