@@ -58,7 +58,7 @@ for f in files:
     data = bytearray(A.files[fn.index(mf)])
     tx = M.NSBMD(bytes(data)).exportNSBTX(); T = dict(tx.textures)[tn]; pal = dict(tx.palettes)[tn + '_pl']
     fmt = int(T.format); w, h = T.width, T.height; tr0 = T.isColor0Transparent
-    assert fmt in (2, 3, 4), (b, 'формат', fmt, 'поки не підтримується')
+    assert fmt in (1, 2, 3, 4), (b, 'формат', fmt, 'поки не підтримується')
     cur = decode(T, pal); cp = cur.load()
     im = Image.open(f).convert('RGBA'); assert im.size == (w, h), (b, im.size, (w, h)); px = im.load()
     if DIFF:
@@ -69,6 +69,14 @@ for f in files:
                 want = None if p[3] < 128 else q(p); was = None if c[3] < 128 else q(c)
                 if want != was: o[x, y] = (KEY + (255,)) if want is None else p[:3] + (255,); n += 1
         out.save(f); print(b, 'змінених пікселів', n); continue
+    if fmt == 1:  # A3I5: прозорість і палітра лишаються, міняється лише номер кольору
+        od = bytes(T.data1); nd = bytearray(od); cs = [(c.r, c.g, c.b) for c in pal.colors[:32]]; n = 0
+        for i in range(w * h):
+            p = px[i % w, i // w]
+            if p[3] and p[:3] != KEY and q(p) != q(cp[i % w, i // w]):
+                nd[i] = nd[i] & 0xe0 | min(range(len(cs)), key=lambda k: sum((a - b_) ** 2 for a, b_ in zip(cs[k], q(p)))); n += 1
+        assert data.count(od) == 1, (b, 'не знайдено дані текстури в моделі')
+        k = data.find(od); data[k:k + len(od)] = nd; A.files[fn.index(mf)] = bytes(data); print(b, f'{w}x{h} A3I5: змінено пікселів {n}'); continue
     # ціль: None = прозорий, інакше колір 15-біт
     tgt = [[None] * w for _ in range(h)]
     for y in range(h):

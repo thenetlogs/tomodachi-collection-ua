@@ -1,0 +1,1009 @@
+[
+ {
+  "arc": "Scn/Scene/SceneTestNg107_LZ.bin",
+  "ncgr": "Obj_down.NCGR",
+  "ncer": "Obj_down.NCER",
+  "cell": 4,
+  "frames": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "drop": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "parts": [
+   {
+    "png": "bk_uspikh_0.png",
+    "w": 16,
+    "h": 32,
+    "unit": 26,
+    "x": 30,
+    "y": 61,
+    "ref": 6
+   },
+   {
+    "png": "bk_uspikh_1.png",
+    "w": 16,
+    "h": 32,
+    "unit": 28,
+    "x": 46,
+    "y": 62,
+    "ref": 4
+   },
+   {
+    "png": "bk_uspikh_2.png",
+    "w": 16,
+    "h": 32,
+    "unit": 30,
+    "x": 62,
+    "y": 60,
+    "ref": 3
+   },
+   {
+    "png": "bk_uspikh_3.png",
+    "w": 8,
+    "h": 32,
+    "unit": 35,
+    "x": 78,
+    "y": 62,
+    "ref": 2
+   },
+   {
+    "png": "bk_uspikh_4.png",
+    "w": 16,
+    "h": 32,
+    "unit": 33,
+    "x": 84,
+    "y": 61,
+    "ref": 6
+   }
+  ]
+ },
+ {
+  "arc": "Scn/Scene/SceneTestNg107_LZ.bin",
+  "ncgr": "Obj_down.NCGR",
+  "ncer": "Obj_down.NCER",
+  "cell": 10,
+  "frames": [
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16
+  ],
+  "drop": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "parts": [
+   {
+    "png": "bk_proval_0.png",
+    "w": 16,
+    "h": 32,
+    "unit": 36,
+    "x": 17,
+    "y": 63,
+    "ref": 7
+   },
+   {
+    "png": "bk_proval_1.png",
+    "w": 16,
+    "h": 32,
+    "unit": 39,
+    "x": 31,
+    "y": 64,
+    "ref": 0
+   },
+   {
+    "png": "bk_proval_2.png",
+    "w": 16,
+    "h": 32,
+    "unit": 41,
+    "x": 43,
+    "y": 62,
+    "ref": 6
+   },
+   {
+    "png": "bk_proval_3.png",
+    "w": 16,
+    "h": 32,
+    "unit": 43,
+    "x": 56,
+    "y": 64,
+    "ref": 4
+   },
+   {
+    "png": "bk_proval_4.png",
+    "w": 16,
+    "h": 32,
+    "unit": 45,
+    "x": 69,
+    "y": 63,
+    "ref": 7
+   },
+   {
+    "png": "bk_proval_5.png",
+    "w": 16,
+    "h": 32,
+    "unit": 47,
+    "x": 83,
+    "y": 64,
+    "ref": 0
+   },
+   {
+    "copy": 1,
+    "w": 8,
+    "h": 8,
+    "unit": 38,
+    "x": 112,
+    "y": 74,
+    "ref": 1
+   },
+   {
+    "copy": 2,
+    "w": 8,
+    "h": 8,
+    "unit": 38,
+    "x": 105,
+    "y": 73,
+    "ref": 2
+   },
+   {
+    "copy": 3,
+    "w": 8,
+    "h": 8,
+    "unit": 38,
+    "x": 98,
+    "y": 72,
+    "ref": 3
+   }
+  ],
+  "extra": [
+   38
+  ]
+ },
+ {
+  "arc": "Scn/Scene/SceneTestNg110_LZ.bin",
+  "ncgr": "Obj_down.NCGR",
+  "ncer": "Obj_down.NCER",
+  "cell": 9,
+  "frames": [
+   9,
+   10,
+   11,
+   12,
+   13,
+   14
+  ],
+  "drop": [
+   10,
+   11,
+   12,
+   13
+  ],
+  "parts": [
+   {
+    "png": "bk_usetak_0.png",
+    "w": 16,
+    "h": 32,
+    "unit": 81,
+    "x": -60,
+    "y": 59,
+    "ref": 13
+   },
+   {
+    "png": "bk_usetak_1.png",
+    "w": 16,
+    "h": 32,
+    "unit": 83,
+    "x": -42,
+    "y": 60,
+    "ref": 12
+   },
+   {
+    "png": "bk_usetak_2.png",
+    "w": 16,
+    "h": 32,
+    "unit": 85,
+    "x": -25,
+    "y": 58,
+    "ref": 11
+   },
+   {
+    "png": "bk_usetak_3.png",
+    "w": 16,
+    "h": 32,
+    "unit": 87,
+    "x": 0,
+    "y": 60,
+    "ref": 13
+   },
+   {
+    "png": "bk_usetak_4.png",
+    "w": 16,
+    "h": 32,
+    "unit": 89,
+    "x": 17,
+    "y": 59,
+    "ref": 11
+   },
+   {
+    "png": "bk_usetak_5.png",
+    "w": 16,
+    "h": 32,
+    "unit": 91,
+    "x": 35,
+    "y": 60,
+    "ref": 10
+   }
+  ]
+ },
+ {
+  "arc": "Scn/Scene/SceneTestNg110_LZ.bin",
+  "ncgr": "Obj_down.NCGR",
+  "ncer": "Obj_down.NCER",
+  "cell": 15,
+  "frames": [
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21
+  ],
+  "drop": [
+   7,
+   8,
+   9,
+   10
+  ],
+  "parts": [
+   {
+    "png": "bk_shkoda_0.png",
+    "w": 32,
+    "h": 32,
+    "unit": 107,
+    "x": -56,
+    "y": 58,
+    "ref": 10
+   },
+   {
+    "png": "bk_shkoda_1.png",
+    "w": 16,
+    "h": 32,
+    "unit": 111,
+    "x": -32,
+    "y": 60,
+    "ref": 9
+   },
+   {
+    "png": "bk_shkoda_2.png",
+    "w": 32,
+    "h": 32,
+    "unit": 113,
+    "x": -16,
+    "y": 58,
+    "ref": 8
+   },
+   {
+    "png": "bk_shkoda_3.png",
+    "w": 32,
+    "h": 32,
+    "unit": 117,
+    "x": 4,
+    "y": 59,
+    "ref": 7
+   },
+   {
+    "png": "bk_shkoda_4.png",
+    "w": 16,
+    "h": 32,
+    "unit": 121,
+    "x": 27,
+    "y": 59,
+    "ref": 10
+   }
+  ]
+ },
+ {
+  "arc": "Scn/Scene/SceneTestNg117_LZ.bin",
+  "ncgr": "Obj_down.NCGR",
+  "ncer": "Obj_down.NCER",
+  "cell": 6,
+  "frames": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "drop": [
+   9,
+   10,
+   11,
+   12,
+   13,
+   14
+  ],
+  "parts": [
+   {
+    "png": "bk_ura_0.png",
+    "w": 32,
+    "h": 32,
+    "unit": 318,
+    "x": 35,
+    "y": 52,
+    "ref": 11
+   },
+   {
+    "png": "bk_ura_1.png",
+    "w": 32,
+    "h": 32,
+    "unit": 322,
+    "x": 58,
+    "y": 53,
+    "ref": 9
+   },
+   {
+    "png": "bk_ura_2.png",
+    "w": 32,
+    "h": 32,
+    "unit": 326,
+    "x": 81,
+    "y": 51,
+    "ref": 11
+   }
+  ]
+ },
+ {
+  "arc": "Scn/Scene/SceneTestNg117_LZ.bin",
+  "ncgr": "Obj_down.NCGR",
+  "ncer": "Obj_down.NCER",
+  "cell": 11,
+  "frames": [
+   11,
+   12,
+   13,
+   14,
+   15
+  ],
+  "drop": [
+   5,
+   6,
+   7
+  ],
+  "parts": [
+   {
+    "png": "bk_eh_0.png",
+    "w": 32,
+    "h": 32,
+    "unit": 336,
+    "x": 34,
+    "y": 51,
+    "ref": 6
+   },
+   {
+    "png": "bk_eh_1.png",
+    "w": 32,
+    "h": 32,
+    "unit": 340,
+    "x": 65,
+    "y": 53,
+    "ref": 5
+   }
+  ]
+ },
+ {
+  "arc": "Scn/Scene/SceneTestNg119_LZ.bin",
+  "ncgr": "Obj_down.NCGR",
+  "ncer": "Obj_down.NCER",
+  "cell": 11,
+  "frames": [
+   11,
+   12,
+   13,
+   14,
+   15
+  ],
+  "drop": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "parts": [
+   {
+    "png": "bk_uspikh_0.png",
+    "w": 16,
+    "h": 32,
+    "unit": 215,
+    "x": -60,
+    "y": 56,
+    "ref": 6
+   },
+   {
+    "png": "bk_uspikh_1.png",
+    "w": 16,
+    "h": 32,
+    "unit": 217,
+    "x": -44,
+    "y": 57,
+    "ref": 4
+   },
+   {
+    "png": "bk_uspikh_2.png",
+    "w": 16,
+    "h": 32,
+    "unit": 219,
+    "x": -28,
+    "y": 55,
+    "ref": 3
+   },
+   {
+    "png": "bk_uspikh_3.png",
+    "w": 8,
+    "h": 32,
+    "unit": 224,
+    "x": -12,
+    "y": 57,
+    "ref": 2
+   },
+   {
+    "png": "bk_uspikh_4.png",
+    "w": 16,
+    "h": 32,
+    "unit": 222,
+    "x": -6,
+    "y": 56,
+    "ref": 6
+   }
+  ]
+ },
+ {
+  "arc": "Scn/Scene/SceneTestNg119_LZ.bin",
+  "ncgr": "Obj_down.NCGR",
+  "ncer": "Obj_down.NCER",
+  "cell": 16,
+  "frames": [
+   16,
+   17,
+   18,
+   19,
+   20
+  ],
+  "drop": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "parts": [
+   {
+    "png": "bk_proval9_0.png",
+    "w": 16,
+    "h": 32,
+    "unit": 281,
+    "x": -64,
+    "y": 55,
+    "ref": 7
+   },
+   {
+    "png": "bk_proval9_1.png",
+    "w": 16,
+    "h": 32,
+    "unit": 283,
+    "x": -52,
+    "y": 56,
+    "ref": 6
+   },
+   {
+    "png": "bk_proval9_2.png",
+    "w": 16,
+    "h": 32,
+    "unit": 285,
+    "x": -41,
+    "y": 54,
+    "ref": 5
+   },
+   {
+    "png": "bk_proval9_3.png",
+    "w": 16,
+    "h": 32,
+    "unit": 287,
+    "x": -29,
+    "y": 56,
+    "ref": 3
+   },
+   {
+    "png": "bk_proval9_4.png",
+    "w": 16,
+    "h": 32,
+    "unit": 289,
+    "x": -18,
+    "y": 55,
+    "ref": 7
+   },
+   {
+    "png": "bk_proval9_5.png",
+    "w": 16,
+    "h": 32,
+    "unit": 291,
+    "x": -5,
+    "y": 56,
+    "ref": 6
+   },
+   {
+    "copy": 0,
+    "w": 8,
+    "h": 8,
+    "unit": 221,
+    "x": 22,
+    "y": 65,
+    "ref": 0
+   },
+   {
+    "copy": 1,
+    "w": 8,
+    "h": 8,
+    "unit": 221,
+    "x": 15,
+    "y": 65,
+    "ref": 1
+   },
+   {
+    "copy": 2,
+    "w": 8,
+    "h": 8,
+    "unit": 221,
+    "x": 8,
+    "y": 65,
+    "ref": 2
+   }
+  ],
+  "extra": [
+   221
+  ]
+ },
+ {
+  "arc": "Scn/Scene/SceneTestNg125_LZ.bin",
+  "ncgr": "Obj_down.NCGR",
+  "ncer": "Obj_down.NCER",
+  "cell": 18,
+  "frames": [
+   18,
+   19,
+   20,
+   21,
+   22
+  ],
+  "drop": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "parts": [
+   {
+    "png": "bk_ura_0.png",
+    "w": 32,
+    "h": 32,
+    "unit": 313,
+    "x": 40,
+    "y": -28,
+    "ref": 4
+   },
+   {
+    "png": "bk_ura_1.png",
+    "w": 32,
+    "h": 32,
+    "unit": 317,
+    "x": 63,
+    "y": -27,
+    "ref": 2
+   },
+   {
+    "png": "bk_ura_2.png",
+    "w": 32,
+    "h": 32,
+    "unit": 321,
+    "x": 86,
+    "y": -29,
+    "ref": 4
+   }
+  ]
+ },
+ {
+  "arc": "Scn/Scene/SceneTestNg125_LZ.bin",
+  "ncgr": "Obj_down.NCGR",
+  "ncer": "Obj_down.NCER",
+  "cell": 23,
+  "frames": [
+   23,
+   24,
+   25,
+   26,
+   27
+  ],
+  "drop": [
+   3,
+   4,
+   5
+  ],
+  "parts": [
+   {
+    "png": "bk_eh_0.png",
+    "w": 32,
+    "h": 32,
+    "unit": 328,
+    "x": 38,
+    "y": -29,
+    "ref": 4
+   },
+   {
+    "png": "bk_eh_1.png",
+    "w": 32,
+    "h": 32,
+    "unit": 332,
+    "x": 69,
+    "y": -27,
+    "ref": 3
+   }
+  ]
+ },
+ {
+  "arc": "Scn/Scene/SceneTestNg133_LZ.bin",
+  "ncgr": "Obj_up.NCGR",
+  "ncer": "Obj_up.NCER",
+  "cell": 2,
+  "frames": [
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "drop": [
+   9,
+   10,
+   11,
+   12,
+   13,
+   14
+  ],
+  "parts": [
+   {
+    "png": "bk_ura_0.png",
+    "w": 32,
+    "h": 32,
+    "unit": 80,
+    "x": 21,
+    "y": 59,
+    "ref": 11
+   },
+   {
+    "png": "bk_ura_1.png",
+    "w": 32,
+    "h": 32,
+    "unit": 84,
+    "x": 44,
+    "y": 60,
+    "ref": 9
+   },
+   {
+    "png": "bk_ura_2.png",
+    "w": 32,
+    "h": 32,
+    "unit": 88,
+    "x": 68,
+    "y": 58,
+    "ref": 11
+   }
+  ]
+ },
+ {
+  "arc": "Scn/Scene/SceneTestNg133_LZ.bin",
+  "ncgr": "Obj_up.NCGR",
+  "ncer": "Obj_up.NCER",
+  "cell": 7,
+  "frames": [
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "drop": [
+   5,
+   6,
+   7
+  ],
+  "parts": [
+   {
+    "png": "bk_eh_0.png",
+    "w": 32,
+    "h": 32,
+    "unit": 98,
+    "x": -32,
+    "y": -70,
+    "ref": 6
+   },
+   {
+    "png": "bk_eh_1.png",
+    "w": 32,
+    "h": 32,
+    "unit": 102,
+    "x": -2,
+    "y": -68,
+    "ref": 5
+   }
+  ]
+ },
+ {
+  "arc": "Scn/Scene/SceneTestNg105_LZ.bin",
+  "ncgr": "Obj_down.NCGR",
+  "ncer": "Obj_down.NCER",
+  "cell": 2,
+  "png": "na_palchyku.png",
+  "x": 48,
+  "y": -48,
+  "place": {
+   "0": [
+    48,
+    -48
+   ],
+   "1": [
+    112,
+    -48
+   ],
+   "2": [
+    112,
+    -16
+   ]
+  },
+  "frames": [
+   2
+  ]
+ },
+ {
+  "arc": "Scn/Scene/SceneMiiNews_LZ.bin",
+  "ncgr": "Obj_up.NCGR",
+  "ncer": "Obj_up.NCER",
+  "cell": 15,
+  "png": "news_big.png",
+  "x": -128,
+  "y": -31,
+  "place": {
+   "0": [
+    -128,
+    -31
+   ],
+   "1": [
+    -64,
+    -31
+   ],
+   "2": [
+    0,
+    -31
+   ],
+   "3": [
+    64,
+    -31
+   ]
+  },
+  "frames": [
+   15
+  ]
+ },
+ {
+  "arc": "Scn/Scene/SceneMiiNews_LZ.bin",
+  "ncgr": "Obj_up.NCGR",
+  "ncer": "Obj_up.NCER",
+  "cell": 9,
+  "frames": [
+   9
+  ],
+  "drop": [
+   0
+  ],
+  "parts": [
+   {
+    "png": "news_small0.png",
+    "w": 32,
+    "h": 16,
+    "unit": 34,
+    "x": 26,
+    "y": -94,
+    "ref": 0
+   },
+   {
+    "png": "news_small1.png",
+    "w": 32,
+    "h": 16,
+    "unit": 36,
+    "x": 58,
+    "y": -94,
+    "ref": 0
+   },
+   {
+    "png": "news_small2.png",
+    "w": 32,
+    "h": 16,
+    "unit": 38,
+    "x": 90,
+    "y": -94,
+    "ref": 0
+   }
+  ]
+ },
+ {
+  "arc": "Scn/Scene/SceneTestNg44_LZ.bin",
+  "ncgr": "OBJ.NCGR",
+  "ncer": "OBJ.NCER",
+  "cell": 0,
+  "png": "paper0.png",
+  "x": -68,
+  "y": -20,
+  "place": {
+   "0": [
+    -68,
+    -20
+   ],
+   "1": [
+    -4,
+    -20
+   ],
+   "2": [
+    -68,
+    44
+   ],
+   "3": [
+    -4,
+    44
+   ]
+  }
+ },
+ {
+  "arc": "Scn/Scene/SceneTestNg44_LZ.bin",
+  "ncgr": "OBJ.NCGR",
+  "ncer": "OBJ.NCER",
+  "cell": 1,
+  "png": "paper1.png",
+  "x": -68,
+  "y": -20,
+  "place": {
+   "0": [
+    -68,
+    -20
+   ],
+   "1": [
+    -36,
+    -20
+   ],
+   "2": [
+    -4,
+    -20
+   ],
+   "3": [
+    28,
+    -20
+   ],
+   "4": [
+    -68,
+    12
+   ],
+   "5": [
+    -36,
+    12
+   ],
+   "6": [
+    -4,
+    12
+   ],
+   "7": [
+    28,
+    12
+   ],
+   "8": [
+    -68,
+    44
+   ],
+   "9": [
+    -36,
+    44
+   ],
+   "10": [
+    -4,
+    44
+   ],
+   "11": [
+    28,
+    44
+   ]
+  }
+ },
+ {
+  "arc": "Scn/Scene/SceneTestNg44_LZ.bin",
+  "ncgr": "OBJ.NCGR",
+  "ncer": "OBJ.NCER",
+  "cell": 2,
+  "png": "paper2.png",
+  "x": -68,
+  "y": -20,
+  "place": {
+   "0": [
+    -68,
+    -20
+   ],
+   "1": [
+    -36,
+    -20
+   ],
+   "2": [
+    -4,
+    -20
+   ],
+   "3": [
+    28,
+    -20
+   ],
+   "4": [
+    -68,
+    12
+   ],
+   "5": [
+    -36,
+    12
+   ],
+   "6": [
+    -4,
+    12
+   ],
+   "7": [
+    28,
+    12
+   ],
+   "8": [
+    -68,
+    44
+   ],
+   "9": [
+    -36,
+    44
+   ],
+   "10": [
+    -4,
+    44
+   ],
+   "11": [
+    28,
+    44
+   ]
+  }
+ }
+]

@@ -42,9 +42,13 @@ if ls assets/redraw_tex/*.png >/dev/null 2>&1; then
   python3 texins.py "$TMP/s5.nds" "$TMP/s5b.nds" > "$TMP/tex.log" && mv "$TMP/s5b.nds" "$TMP/s5.nds"
 fi
 SPEC=spec_ban python3 apply.py "$TMP/s5.nds" "$OUT" > "$TMP/ban.log"
+# 3г. перемальовані спрайти: вигуки мініігор, логотип новин, дошка (assets/redraw_obj)
+python3 objins.py "$OUT" "$OUT"
 # 4. озвучка синтезатором (готові рядки в translation/speech.json)
 python3 "$ROOT/tools/tts/speech_patch.py" "$OUT" "$ROOT/translation/speech.json" "$OUT"
 python3 "$ROOT/tools/tts/hook/apply_hook.py" "$OUT" "$OUT"
+# 4б. довгі описи тесту професій — окремим файлом (пам'ять)
+python3 "$ROOT/tools/jobsplit.py" "$OUT" "$OUT"
 # розкласти файли як в оригіналі (незмінені на своїх зміщеннях, 64 МБ), щоб позиційний diff був малим
 python3 "$ROOT/tools/relayout.py" "$TC_JP" "$OUT" "$TMP/r.nds" && mv "$TMP/r.nds" "$OUT"
 # перевірка: розмір як в оригіналі і побайтовий diff < 8 МБ (інакше наївні патчери дають роздутий патч)

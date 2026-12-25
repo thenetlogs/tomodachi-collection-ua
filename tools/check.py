@@ -23,7 +23,7 @@ for f, repl in T.items():
     rows = D[f]
     for k, uk in repl.items():
         en = rows[int(k)]['en']
-        if sorted(CODE.findall(en)) != sorted(CODE.findall(uk)):
+        if sorted(CODE.findall(uk)) not in (sorted(CODE.findall(en)), sorted(CODE.findall(rows[int(k)]['jp']))):  # англ. патч місцями губить коди: jp теж годиться
             print(f'ERR codes {f}#{k}: {CODE.findall(en)} vs {CODE.findall(uk)}'); errs += 1
         missing = [c for c in CODE.sub('', uk) if ord(c) not in cmap and c not in '\n']
         if missing: print(f'ERR glyph {f}#{k}: {set(missing)}'); errs += 1

@@ -41,7 +41,7 @@
 - **`tc_uk_v….bps`** — найпоширеніший формат, його розуміють Rom Patcher JS, Floating IPS (Flips), більшість онлайн-патчерів і сайтів. Бери його, якщо не знаєш, що обрати.
 - **`tc_uk_v….xdelta`** — для xdelta UI, Delta Patcher і `xdelta3`.
 
-Обидва накладаються лише на чистий японський ROM (див. крок 1). У BPS вбудована перевірка: якщо ROM не той, патчер про це скаже. Результат має той самий розмір, що й оригінал (64 МБ), MD5 для v2.7.1: `72A93C74C17504B84BC3B56F0160AF1B`.
+Обидва накладаються лише на чистий японський ROM (див. крок 1). У BPS вбудована перевірка: якщо ROM не той, патчер про це скаже. Результат має той самий розмір, що й оригінал (64 МБ), MD5 для v2.8: `9ED9E1330AC8C27FC372727BC9D02860`.
 
 ### 3. Наклади патч
 
@@ -54,7 +54,7 @@
 Інші варіанти: для `.bps` — [Floating IPS](https://github.com/Alcaro/Flips/releases) (Windows, Linux); для `.xdelta` — [Delta Patcher](https://github.com/marco-calautti/DeltaPatcher/releases) (Windows, macOS, Linux) або в терміналі:
 
 ```sh
-xdelta3 -d -s "Tomodachi Collection (Japan) (Rev 1).nds" tc_uk_v2.7.1.xdelta "Tomodachi Collection UA.nds"
+xdelta3 -d -s "Tomodachi Collection (Japan) (Rev 1).nds" tc_uk_v2.8.xdelta "Tomodachi Collection UA.nds"
 ```
 
 ### 4. Запусти
@@ -66,7 +66,7 @@ xdelta3 -d -s "Tomodachi Collection (Japan) (Rev 1).nds" tc_uk_v2.7.1.xdelta "To
 
 ## Відомі нюанси
 
-- Вивіски будівель на мапі лишаються японськими, над ними є маленький український підпис. Частину графіки вже перемальовано вручну (титул, 14 карток будівель на мапі, 7 рейтингів, Mii News, рамки кількох міні-ігор), решту ще перемальовуємо.
+- Вивіски будівель на мапі лишаються японськими, над ними є маленький український підпис. Майже всю іншу графіку з написами перемальовано: титул, картки будівель, рейтинги, «Mii Новини», фото й газети в новинах, вигуки міні-ігор, плакати й предмети.
 - Імена Mii пиши українською клавіатурою, і гра прочитає їх синтезатором. Звучання з японським акцентом, так задумано.
 - Знайшов помилку чи кривий переклад? Відкрий [issue](../../issues) зі скріншотом.
 
@@ -103,7 +103,7 @@ xdelta3 -d -s "Tomodachi Collection (Japan) (Rev 1).nds" tc_uk_v2.7.1.xdelta "To
 mkdir -p work
 cp "/шлях/до/Tomodachi Collection (Japan) (Rev 1).nds" work/jp.nds
 xdelta3 -d -s work/jp.nds Tomodachi_Collection_EN_v1.0.xdelta work/en.nds
-tools/make_all.sh 2.7.1      # → work/uk_v2.7.1.nds, patches/tc_uk_v2.7.1.xdelta і .bps
+tools/make_all.sh 2.8      # → work/uk_v2.8.nds, patches/tc_uk_v2.8.xdelta і .bps
 ```
 
 ### Як влаштована збірка
@@ -114,7 +114,9 @@ tools/make_all.sh 2.7.1      # → work/uk_v2.7.1.nds, patches/tc_uk_v2.7.1.xdel
 | 2 | `tools/kbd.py` | Замінює клавіатуру кани на ЙЦУКЕН |
 | 3 | `tools/gfx/apply.py`, `mapsigns.py`, `bgjobs.py` | Малює українські написи на спрайтах, вивісках мапи й фонах (`spec.py`, `spec_bg.py`) |
 | 4 | `SPEC=spec_ban tools/gfx/apply.py` | Вигуки в міні-іграх шрифтом Inter (`fonts/`) |
+| 4а | `tools/gfx/objins.py` | Перемальовані спрайти з `assets/redraw_obj/`: вигуки, логотип новин, газети |
 | 5 | `tools/tts/speech_patch.py`, `tools/tts/hook/apply_hook.py` | Рядки для синтезатора (`translation/speech.json`) і ARM-хук, що читає кириличні імена |
+| 5а | `tools/jobsplit.py` | Довгі описи тесту професій окремим файлом, щоб сценам новин вистачало пам'яті |
 | 6 | `tools/relayout.py` | Розкладає файли як в оригіналі: незмінені лишаються на своїх зміщеннях, ROM 64 МБ, тож diff з оригіналом малий |
 | 7 | `xdelta3`, `tools/bps.py` | Робить патчі `.xdelta` і `.bps` відносно чистого JP ROM |
 
